@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Almeida Chuteiras | Elite por R$ 349,90 com frete grátis</title>
+<title>Almeida Chuteiras | Chuteiras por R$ 349,90 com frete grátis</title>
 <meta name="description" content="Chuteiras de campo, society e futsal por R$ 349,90 com frete grátis para todo o Brasil. Escolhe piso e tamanho e manda o pedido no WhatsApp.">
 <meta name="theme-color" content="#0a0a0a">
 <link rel="icon" type="image/png" href="img/logo.png">
@@ -13,7 +13,7 @@
 <!-- Compartilhamento: quando tiver o endereço final, troque "img/og.jpg" pelo endereço completo (ex.: https://almeidachuteiras.netlify.app/img/og.jpg) -->
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
-<meta property="og:title" content="Almeida Chuteiras | Elite por R$ 349,90. Frete grátis.">
+<meta property="og:title" content="Almeida Chuteiras | Chuteiras por R$ 349,90. Frete grátis.">
 <meta property="og:description" content="Campo, society ou futsal. Escolhe piso e tamanho e eu confirmo contigo no WhatsApp.">
 <meta property="og:image" content="https://almeida-chuteiras.vercel.app/img/og.jpg">
 <meta property="og:url" content="https://almeida-chuteiras.vercel.app/">
@@ -110,7 +110,7 @@
   .aviso{background:var(--y);color:#000;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;text-align:center;padding:9px 12px}
   .aviso-w{background:var(--y)}
   .aviso{display:flex;align-items:center;justify-content:space-between;gap:8px;max-width:1200px;margin:0 auto;padding:7px 10px}
-  .aviso p{flex:1;transition:opacity .3s}
+  .aviso p{flex:1;transition:opacity .3s;white-space:nowrap;font-size:clamp(9.5px,2.9vw,13px)}
   .av-a{width:28px;height:24px;font-size:20px;line-height:1;color:#000}
 
   /* topo */
@@ -232,7 +232,8 @@
   .badge.cores{top:auto;bottom:8px;left:auto;right:8px;background:#111;color:#fff}
   .badges{position:absolute;top:8px;left:8px;z-index:2;display:flex;flex-direction:column;align-items:flex-start;gap:4px}
   .badges .badge{position:static}
-  .badge.b2{background:#16a34a;color:#fff}
+  .badge.fg{top:auto;bottom:8px;left:8px;font-size:9.5px;padding:4px 8px;letter-spacing:.01em;white-space:nowrap}
+  .badge.cores{top:8px;bottom:auto}
   .card .info{padding:10px 10px 12px;display:flex;flex-direction:column;flex:1}
   .card h3{font-size:12.5px;font-weight:800;text-transform:uppercase;letter-spacing:.01em;line-height:1.25;min-height:2.5em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
   .card .piso{font-size:11px;color:var(--mut);margin-top:3px}
@@ -680,15 +681,23 @@ TODOS.forEach((g,i) => { g.id = i; g.sel = 0; g.k = norm(g.n+" "+g.b+" "+NOME[g.
 const slugs = {}; TODOS.forEach(g => { let x = norm(g.n).replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,""), b = x, k = 2; while(slugs[x]) x = b + "-" + k++; slugs[x] = g; g.slug = x; });
 const porNome = {}; TODOS.forEach(g => porNome[g.n.toLowerCase()] = g);
 function destaques(piso){
+  const naVitrine = g => g.foto && VITRINE.includes(g.v[0].i);
   const fotos = TODOS.filter(g => g.foto && g.p===piso);
-  return fotos.concat(DESTAQUE_CATALOGO[piso].map(n => porNome[n.toLowerCase()]).filter(Boolean)).slice(0,12);
+  const lista = fotos.concat(DESTAQUE_CATALOGO[piso].map(n => porNome[n.toLowerCase()]).filter(Boolean)).filter(g => !naVitrine(g));
+  /* completa até 12 alternando as marcas, sem repetir o que já está na vitrine */
+  const resto = TODOS.filter(g => g.p===piso && !naVitrine(g) && !lista.includes(g));
+  while(lista.length < 12 && resto.length){
+    const qtd = b => lista.filter(g => g.b===b).length;
+    resto.sort((x,y) => qtd(x.b) - qtd(y.b) || x.id - y.id); lista.push(resto.shift());
+  }
+  return lista.slice(0,12);
 }
 
 /* card no estilo loja */
 function card(g){
   const v = g.v[0], alt = g.v[1];
   return '<article class="card" data-buy="'+g.id+'" tabindex="0" aria-label="'+esc(g.n)+'">'
-    + '<div class="ph"><div class="badges"><span class="badge">Frete grátis</span><span class="badge b2">+ Brinde grátis</span></div>'+(g.v.length>1?'<span class="badge cores">'+g.v.length+' cores</span>':'')
+    + '<div class="ph"><span class="badge fg">Frete grátis + brinde</span>'+(g.v.length>1?'<span class="badge cores">'+g.v.length+' cores</span>':'')
     + '<img class="main'+(alt?' has-alt':'')+'" src="'+v.i+'" alt="'+esc(g.n)+'" loading="lazy" decoding="async" width="600" height="600">'
     + (alt ? '<img class="alt" src="'+alt.i+'" alt="" loading="lazy" decoding="async" width="600" height="600">' : '')
     + '</div><div class="info">'
