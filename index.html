@@ -55,6 +55,21 @@
   .vid.on{border-color:var(--y)}
   .vid.on .play,.vid.on .tag{display:none}
 
+  /* texto animado */
+  .mk{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.06em}
+  .mk>span{display:inline-block}
+  .anima .slide .mk>span{transform:translateY(110%)}
+  .anima .slide.on .mk>span{transform:none;transition:transform .6s cubic-bezier(.2,.8,.2,1) .25s}
+  .anima .slide.on .mk+.mk>span{transition-delay:.35s}
+  .mt{position:relative;display:inline-block;padding:0 .18em;z-index:0;color:#000}
+  .mt::before{content:"";position:absolute;inset:-.02em 0;background:var(--y);border-radius:4px;z-index:-1;transform-origin:left}
+  .anima .mt{color:inherit;transition:color .25s .2s}
+  .anima .mt::before{transform:scaleX(0);transition:transform .5s cubic-bezier(.3,.8,.3,1)}
+  .anima .mt.in{color:#000}
+  .anima .mt.in::before{transform:none}
+  .cont{color:var(--y);font-variant-numeric:tabular-nums}
+  .sh-link{font-size:13px;font-weight:700;color:#333;text-decoration:underline;padding:6px 0;min-height:32px}
+
   /* micro-interações */
   .card,.btn,.cat,.vid,.marcas button,.sizes button,.chip,.s-btn,.ver,.arr{transition:transform .14s cubic-bezier(.3,.7,.4,1)}
   .card:active{transform:scale(.97)}
@@ -401,7 +416,7 @@
     <div class="slide" data-nav="todos">
       <div class="s-tx">
         <p class="kick">Feita pra arrancada</p>
-        <p class="h">Mercurial Superfly</p>
+        <p class="h"><span class="mk"><span>Mercurial</span></span> <span class="mk"><span>Superfly</span></span></p>
         <span class="lin"></span>
         <p class="s-desc">Cano em malha que abraça o tornozelo e solado pensado pra explosão nos primeiros metros.</p>
       </div>
@@ -410,7 +425,7 @@
     <div class="slide" data-buy="0">
       <div class="s-tx">
         <p class="kick">Leveza que vira velocidade</p>
-        <p class="h">F50 Elite</p>
+        <p class="h"><span class="mk"><span>F50</span></span> <span class="mk"><span>Elite</span></span></p>
         <span class="lin"></span>
         <p class="s-desc">Cabedal fino pro toque rápido no sintético e microtravas que seguram a arrancada.</p>
       </div>
@@ -419,7 +434,7 @@
     <div class="slide" data-buy="9">
       <div class="s-tx">
         <p class="kick">Couro que molda no pé</p>
-        <p class="h">Morelia Neo&nbsp;V</p>
+        <p class="h"><span class="mk"><span>Morelia</span></span> <span class="mk"><span>Neo&nbsp;V</span></span></p>
         <span class="lin"></span>
         <p class="s-desc">Couro macio que se ajusta ao teu pé. A clássica de quem joga com controle.</p>
       </div>
@@ -444,19 +459,19 @@
 
   <!-- vitrine -->
   <section class="sec" id="vitrine">
-    <div class="sec-h"><div><h2>Destaques da loja</h2><p>Os modelos que a galera mais pede.</p></div><button class="ver" data-nav="todos">Ver todos</button></div>
+    <div class="sec-h"><div><h2><span class="mt">Destaques</span> da loja</h2><p>Uma seleção pra você começar a escolher.</p></div><button class="ver" data-nav="todos">Ver todos</button></div>
     <div class="grid v8" id="gridVitrine"></div>
   </section>
 
   <!-- prova social -->
   <section class="sec" id="provas">
-    <div class="sec-h"><div><h2>Quem já recebeu</h2><p>Vídeos reais de clientes mostrando a chuteira que chegou em casa.</p></div><div class="sec-act"><button class="arr" data-arr="-1" aria-label="Anteriores">‹</button><button class="arr" data-arr="1" aria-label="Próximos">›</button></div></div>
+    <div class="sec-h"><div><h2>Quem já <span class="mt">recebeu</span></h2><p><b class="cont">+<span data-conta="150">150</span> envios</b> registrados com rastreio. Veja os vídeos de quem já recebeu.</p></div><div class="sec-act"><button class="arr" data-arr="-1" aria-label="Anteriores">‹</button><button class="arr" data-arr="1" aria-label="Próximos">›</button></div></div>
     <div class="vids"><button class="vid" data-vid="img/v/4.mp4" aria-label="Assistir vídeo de @luciano.dapascoamoreira"><img src="img/v/4.jpg" alt="Vídeo de @luciano.dapascoamoreira com a chuteira que recebeu" loading="lazy" width="480" height="854"><span class="play" aria-hidden="true"></span><span class="tag">@luciano.dapascoamoreira</span></button><button class="vid" data-vid="img/v/5.mp4" aria-label="Assistir vídeo de @balada.sports"><img src="img/v/5.jpg" alt="Vídeo de @balada.sports com a chuteira que recebeu" loading="lazy" width="480" height="854"><span class="play" aria-hidden="true"></span><span class="tag">@balada.sports</span></button><button class="vid" data-vid="img/v/15.mp4" aria-label="Assistir vídeo de @l.jonatas_06"><img src="img/v/15.jpg" alt="Vídeo de @l.jonatas_06 com a chuteira que recebeu" loading="lazy" width="480" height="854"><span class="play" aria-hidden="true"></span><span class="tag">@l.jonatas_06</span></button><button class="vid" data-vid="img/v/13.mp4" aria-label="Assistir vídeo de @gustavoaloli"><img src="img/v/13.jpg" alt="Vídeo de @gustavoaloli com a chuteira que recebeu" loading="lazy" width="480" height="854"><span class="play" aria-hidden="true"></span><span class="tag">@gustavoaloli<small>Goleiro do Cruzeiro-AL</small></span></button><button class="vid" data-vid="img/v/12.mp4" aria-label="Assistir vídeo de @ellycarlos07"><img src="img/v/12.jpg" alt="Vídeo de @ellycarlos07 com a chuteira que recebeu" loading="lazy" width="480" height="854"><span class="play" aria-hidden="true"></span><span class="tag">@ellycarlos07<small>Capitão do SC Penedense</small></span></button><button class="vid" data-vid="img/v/2.mp4" aria-label="Assistir vídeo de @jv.mozzoni2"><img src="img/v/2.jpg" alt="Vídeo de @jv.mozzoni2 com a chuteira que recebeu" loading="lazy" width="480" height="854"><span class="play" aria-hidden="true"></span><span class="tag">@jv.mozzoni2</span></button><button class="vid" data-vid="img/v/3.mp4" aria-label="Assistir vídeo de @_rai.azevedo"><img src="img/v/3.jpg" alt="Vídeo de @_rai.azevedo com a chuteira que recebeu" loading="lazy" width="480" height="854"><span class="play" aria-hidden="true"></span><span class="tag">@_rai.azevedo</span></button><button class="vid" data-vid="img/v/7.mp4" aria-label="Assistir vídeo de @marcosportela10"><img src="img/v/7.jpg" alt="Vídeo de @marcosportela10 com a chuteira que recebeu" loading="lazy" width="480" height="854"><span class="play" aria-hidden="true"></span><span class="tag">@marcosportela10</span></button><button class="vid" data-vid="img/v/10.mp4" aria-label="Assistir vídeo de @igorxl7_"><img src="img/v/10.jpg" alt="Vídeo de @igorxl7_ com a chuteira que recebeu" loading="lazy" width="480" height="854"><span class="play" aria-hidden="true"></span><span class="tag">@igorxl7_</span></button><button class="vid" data-vid="img/v/11.mp4" aria-label="Assistir vídeo de @liviaduarte3422"><img src="img/v/11.jpg" alt="Vídeo de @liviaduarte3422 com a chuteira que recebeu" loading="lazy" width="480" height="854"><span class="play" aria-hidden="true"></span><span class="tag">@liviaduarte3422</span></button><button class="vid" data-vid="img/v/9.mp4" aria-label="Assistir vídeo de @narciso.cxrlos7"><img src="img/v/9.jpg" alt="Vídeo de @narciso.cxrlos7 com a chuteira que recebeu" loading="lazy" width="480" height="854"><span class="play" aria-hidden="true"></span><span class="tag">@narciso.cxrlos7</span></button><button class="vid" data-vid="img/v/16.mp4" aria-label="Assistir vídeo de @dawid_renan"><img src="img/v/16.jpg" alt="Vídeo de @dawid_renan com a chuteira que recebeu" loading="lazy" width="480" height="854"><span class="play" aria-hidden="true"></span><span class="tag">@dawid_renan</span></button><button class="vid" data-vid="img/v/17.mp4" aria-label="Assistir vídeo de @vnizin.06"><img src="img/v/17.jpg" alt="Vídeo de @vnizin.06 com a chuteira que recebeu" loading="lazy" width="480" height="854"><span class="play" aria-hidden="true"></span><span class="tag">@vnizin.06</span></button><button class="vid" data-vid="img/v/19.mp4" aria-label="Assistir vídeo de @denilsonlima3010"><img src="img/v/19.jpg" alt="Vídeo de @denilsonlima3010 com a chuteira que recebeu" loading="lazy" width="480" height="854"><span class="play" aria-hidden="true"></span><span class="tag">@denilsonlima3010</span></button><button class="vid" data-vid="img/v/14.mp4" aria-label="Assistir vídeo de @deivedt"><img src="img/v/14.jpg" alt="Vídeo de @deivedt com a chuteira que recebeu" loading="lazy" width="480" height="854"><span class="play" aria-hidden="true"></span><span class="tag">@deivedt</span></button><button class="vid" data-vid="img/v/20.mp4" aria-label="Assistir vídeo de @thorrdgs_07"><img src="img/v/20.jpg" alt="Vídeo de @thorrdgs_07 com a chuteira que recebeu" loading="lazy" width="480" height="854"><span class="play" aria-hidden="true"></span><span class="tag">@thorrdgs_07</span></button><button class="vid" data-vid="img/v/21.mp4" aria-label="Assistir vídeo de @gk_mosleytocantins"><img src="img/v/21.jpg" alt="Vídeo de @gk_mosleytocantins com a chuteira que recebeu" loading="lazy" width="480" height="854"><span class="play" aria-hidden="true"></span><span class="tag">@gk_mosleytocantins</span></button><button class="vid" data-vid="img/v/22.mp4" aria-label="Assistir vídeo de @mayke008"><img src="img/v/22.jpg" alt="Vídeo de @mayke008 com a chuteira que recebeu" loading="lazy" width="480" height="854"><span class="play" aria-hidden="true"></span><span class="tag">@mayke008</span></button><button class="vid" data-vid="img/v/8.mp4" aria-label="Assistir vídeo de @tunes___"><img src="img/v/8.jpg" alt="Vídeo de @tunes___ com a chuteira que recebeu" loading="lazy" width="480" height="854"><span class="play" aria-hidden="true"></span><span class="tag">@tunes___</span></button><button class="vid" data-vid="img/v/18.mp4" aria-label="Assistir vídeo de @06_luk"><img src="img/v/18.jpg" alt="Vídeo de @06_luk com a chuteira que recebeu" loading="lazy" width="480" height="854"><span class="play" aria-hidden="true"></span><span class="tag">@06_luk</span></button><button class="vid" data-vid="img/v/1.mp4" aria-label="Assistir vídeo de @lucas._schaun"><img src="img/v/1.jpg" alt="Vídeo de @lucas._schaun com a chuteira que recebeu" loading="lazy" width="480" height="854"><span class="play" aria-hidden="true"></span><span class="tag">@lucas._schaun</span></button><button class="vid" data-vid="img/v/6.mp4" aria-label="Assistir vídeo de Vários clientes"><img src="img/v/6.jpg" alt="Vídeo de Vários clientes com a chuteira que recebeu" loading="lazy" width="480" height="854"><span class="play" aria-hidden="true"></span><span class="tag">Vários clientes</span></button></div>
   </section>
 
   <!-- categorias -->
   <section class="sec">
-    <div class="sec-h"><div><h2>Compre por piso</h2><p>Chuteira certa no piso errado dura pouco.</p></div></div>
+    <div class="sec-h"><div><h2>Compre por <span class="mt">piso</span></h2><p>Chuteira certa no piso errado dura pouco.</p></div></div>
     <div class="cats">
       <button class="cat" data-nav="campo"><img src="img/d/09.webp" alt="" loading="lazy" width="900" height="598"><span>Campo<small>trava pra grama natural</small></span></button>
       <button class="cat" data-nav="society"><img src="img/d/01.webp" alt="" loading="lazy" width="900" height="598"><span>Society<small>microtravas pro sintético</small></span></button>
@@ -576,6 +591,7 @@
     <div class="sh-body" id="shBody">
       <div class="sh-ph"><img id="shImg" alt=""></div>
       <p class="sh-name" id="shName"></p>
+      <button class="sh-link" id="shLink" type="button">Compartilhar esta chuteira</button>
       <p class="sh-meta" id="shMeta"></p>
       <p class="sh-prazo"><b>Prazo:</b> chega em 15 a 20 dias úteis após a postagem, com código de rastreio.</p>
       <details class="parc-tab"><summary>Ver parcelas no cartão</summary>
@@ -654,6 +670,7 @@ const TODOS = [];
 DESTAQUE_FOTOS.forEach(d => TODOS.push({n:d.n, p:d.p, b:d.b, v:[{i:d.i, c:null}], foto:true}));
 (window.CATALOGO || []).forEach(g => { if(!REPETIDOS.includes(g.n.toLowerCase())) TODOS.push(g); });
 TODOS.forEach((g,i) => { g.id = i; g.sel = 0; g.k = norm(g.n+" "+g.b+" "+NOME[g.p]); });
+const slugs = {}; TODOS.forEach(g => { let x = norm(g.n).replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,""), b = x, k = 2; while(slugs[x]) x = b + "-" + k++; slugs[x] = g; g.slug = x; });
 const porNome = {}; TODOS.forEach(g => porNome[g.n.toLowerCase()] = g);
 function destaques(piso){
   const fotos = TODOS.filter(g => g.foto && g.p===piso);
@@ -726,6 +743,18 @@ if("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: red
 new MutationObserver(() => revelar()).observe(document.querySelector("main") || document.body, {childList:true, subtree:true});
 revelar();
 
+/* texto animado: máscara, marca-texto e contador */
+if("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches){
+  document.documentElement.classList.add("anima");
+  const contar = el => {
+    const fim = +el.dataset.conta, t0 = performance.now();
+    const passo = t => { const p = Math.min(Math.max((t - t0) / 1100, 0), 1); el.textContent = Math.round(fim * (1 - Math.pow(1 - p, 3))); if(p < 1) requestAnimationFrame(passo); };
+    requestAnimationFrame(passo);
+  };
+  const ioT = new IntersectionObserver(es => es.forEach(en => { if(!en.isIntersecting) return; ioT.unobserve(en.target); en.target.dataset.conta ? contar(en.target) : en.target.classList.add("in"); }), {rootMargin:"0px 0px -12% 0px"});
+  document.querySelectorAll(".mt,[data-conta]").forEach(el => ioT.observe(el));
+}
+
 /* avisos rotativos */
 const AVISOS = ["Frete grátis pra todo o Brasil","Brinde: meia antiderrapante em todo pedido","12x com juros no cartão de crédito","Importada • 15 a 20 dias úteis após a postagem","+150 envios registrados com rastreio"];
 let avI = 0, avT;
@@ -742,7 +771,7 @@ function heroVai(i){
   hI = (i + slides.length) % slides.length;
   $("heroTrack").style.transform = "translateX(" + (-100*hI) + "%)";
   document.querySelectorAll("#dots button").forEach((d,k) => d.classList.toggle("on", k===hI));
-  slides.forEach((s,k) => { s.setAttribute("aria-hidden", k!==hI); s.querySelectorAll("button").forEach(b => b.tabIndex = k===hI ? 0 : -1); });
+  slides.forEach((s,k) => { s.classList.toggle("on", k===hI); s.setAttribute("aria-hidden", k!==hI); s.querySelectorAll("button").forEach(b => b.tabIndex = k===hI ? 0 : -1); });
 }
 function heroAuto(){ clearInterval(hT); if(!matchMedia("(prefers-reduced-motion: reduce)").matches) hT = setInterval(() => heroVai(hI+1), 5000); }
 document.querySelectorAll("[data-h]").forEach(b => b.onclick = () => { heroVai(hI + +b.dataset.h); heroAuto(); });
@@ -847,16 +876,28 @@ function desenharCores(){
 $("colors").addEventListener("click", e => { const b = e.target.closest("button"); if(!b) return; atual.sel = +b.dataset.c; $("shImg").src = atual.v[atual.sel].i; desenharCores(); });
 $("maisCores").onclick = () => { todasCores = !todasCores; desenharCores(); };
 
-function abrir(g){
-  atual = g; g.sel = 0; todasCores = false; rolagem = window.scrollY;
-  $("shImg").src = g.v[0].i; $("shImg").alt = g.n;
+/* link direto de cada chuteira: ?c=nome-da-chuteira (&cor=2 abre na 2ª cor) */
+function linkDe(g){
+  const u = new URL(location.href); u.hash = ""; u.searchParams.set("c", g.slug);
+  if(g.sel) u.searchParams.set("cor", g.sel + 1); else u.searchParams.delete("cor");
+  return u.href;
+}
+$("shLink").onclick = async () => {
+  const u = new URL(linkDe(atual)); [...u.searchParams.keys()].forEach(k => { if(k!=="c" && k!=="cor") u.searchParams.delete(k); });
+  track("share_model", {modelo: atual.n});
+  if(navigator.share && matchMedia("(pointer:coarse)").matches){ try { await navigator.share({title: atual.n, url: u.href}); } catch(_){} return; }
+  try { await navigator.clipboard.writeText(u.href); $("shLink").textContent = "Link copiado ✓"; setTimeout(() => $("shLink").textContent = "Compartilhar esta chuteira", 2000); } catch(_) { prompt("Copie o link:", u.href); }
+};
+function abrir(g, cor){
+  atual = g; g.sel = cor > 0 && cor < g.v.length ? cor : 0; todasCores = false; rolagem = window.scrollY;
+  $("shImg").src = g.v[g.sel].i; $("shImg").alt = g.n;
   $("shName").textContent = g.n;
   $("shMeta").innerHTML = NOME[g.p] + ' · <b>R$ 349,90 no Pix</b> • frete grátis<br>ou 12x com juros no cartão de crédito<br>Brinde: meia antiderrapante';
   $("guide").hidden = true; $("szErr").hidden = true; $("sizes").classList.remove("err"); marcarTam();
   desenharCores(); $("shBody").scrollTop = 0;
   origemDoToque();
   $("shBg").classList.add("open"); $("shBg").setAttribute("aria-hidden","false"); document.body.classList.add("lock");
-  st.aberto = true; history.pushState({pedido:1}, "");
+  st.aberto = true; try { history.pushState({pedido:1}, "", linkDe(g)); } catch(_) { history.pushState({pedido:1}, ""); }
   setTimeout(() => $("shX").focus({preventScroll:true}), 50);
   track("select_model", {modelo:g.n, piso:g.p});
 }
@@ -897,6 +938,14 @@ document.querySelectorAll('[data-wa="geral"]').forEach(a => a.href = wa("Oi, Mat
 
 $("ano").textContent = new Date().getFullYear();
 track("view_hero");
+
+/* chegou por link direto: limpa o endereço e abre o pedido (voltar cai na loja) */
+(() => {
+  const q = new URLSearchParams(location.search), g = slugs[q.get("c")]; if(!q.get("c")) return;
+  const cor = (+q.get("cor") || 1) - 1, u = new URL(location.href); u.searchParams.delete("c"); u.searchParams.delete("cor");
+  try { history.replaceState(null, "", u.href); } catch(_){}
+  if(g) abrir(g, cor);
+})();
 </script>
 </body>
 </html>
