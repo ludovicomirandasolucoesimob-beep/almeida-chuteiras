@@ -54,6 +54,22 @@
   .vid .tag small{display:block;font-size:10px;font-weight:600;color:var(--y);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .vid.on{border-color:var(--y)}
   .vid.on .play,.vid.on .tag{display:none}
+
+  /* micro-interações */
+  .card,.btn,.cat,.vid,.marcas button,.sizes button,.chip,.s-btn,.ver,.arr{transition:transform .14s cubic-bezier(.3,.7,.4,1)}
+  .card:active{transform:scale(.97)}
+  .btn:active,.cat:active,.vid:active,.marcas button:active,.chip:active,.ver:active,.arr:active{transform:scale(.95)}
+  .sizes button{position:relative}
+  .sizes button:active{transform:scale(.9)}
+  .sizes button.pop{animation:pop .32s cubic-bezier(.3,1.6,.5,1)}
+  .sizes button.on::after{content:"✓";position:absolute;top:-7px;right:-7px;width:18px;height:18px;border-radius:50%;background:#16a34a;color:#fff;font-size:11px;line-height:18px;text-align:center;animation:pop .3s cubic-bezier(.3,1.6,.5,1)}
+  @keyframes pop{0%{transform:scale(.7)}60%{transform:scale(1.12)}100%{transform:scale(1)}}
+  #enviar{transition:transform .14s,box-shadow .3s,filter .3s}
+  #enviar.pronto{box-shadow:0 0 0 0 rgba(250,204,21,.6);animation:pronto 1.6s ease-out 2}
+  @keyframes pronto{0%{box-shadow:0 0 0 0 rgba(250,204,21,.6)}100%{box-shadow:0 0 0 14px rgba(250,204,21,0)}}
+  .rv{opacity:0;transform:translateY(18px)}
+  .rv.in{opacity:1;transform:none;transition:opacity .45s ease,transform .45s cubic-bezier(.2,.8,.2,1)}
+  @media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}.sizes button.on::after,.sizes button.pop,#enviar.pronto{animation:none}}
   .parc-tab{margin:8px 0 4px;font-size:13px}
   .parc-tab summary{cursor:pointer;font-weight:700;text-decoration:underline;color:inherit}
   .parc-tab table{width:100%;border-collapse:collapse;margin-top:8px;font-variant-numeric:tabular-nums}
@@ -279,7 +295,7 @@
   /* folha do pedido */
   .sheet-bg{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.6);display:flex;align-items:flex-end;justify-content:center;opacity:0;pointer-events:none;transition:opacity .22s}
   .sheet-bg.open{opacity:1;pointer-events:auto}
-  .sheet{background:#fff;color:var(--ink);width:100%;max-width:520px;max-height:94vh;max-height:94dvh;border-radius:22px 22px 0 0;display:flex;flex-direction:column;transform:translateY(30px);transition:transform .28s cubic-bezier(.2,.8,.2,1)}
+  .sheet{background:#fff;color:var(--ink);width:100%;max-width:520px;max-height:94vh;max-height:94dvh;border-radius:22px 22px 0 0;display:flex;flex-direction:column;transform:translateY(24px) scale(.9);transition:transform .32s cubic-bezier(.2,.9,.25,1)}
   .sheet-bg.open .sheet{transform:none}
   @media (min-width:720px){.sheet-bg{align-items:center}.sheet{border-radius:22px;max-height:90vh}}
   .sh-top{display:flex;align-items:center;justify-content:space-between;padding:14px 16px 8px}
@@ -686,6 +702,30 @@ document.addEventListener("click", e => {
   rail.scrollBy({left: +a.dataset.arr * rail.clientWidth * 0.9, behavior:"smooth"});
 });
 
+
+/* micro-interações */
+let toque = null;
+document.addEventListener("pointerdown", e => {
+  toque = {x:e.clientX, y:e.clientY};
+  const c = e.target.closest("[data-buy]");          // Doherty: já começa a baixar a foto do pedido
+  if(c){ const g = TODOS[+c.dataset.buy]; if(g){ const i = new Image(); i.src = g.v[0].i; } }
+}, {passive:true});
+function origemDoToque(){
+  const sh = document.querySelector(".sheet"); if(!sh || !toque) return;
+  const r = sh.getBoundingClientRect();
+  sh.style.transformOrigin = Math.round(toque.x - r.left) + "px " + Math.round(Math.min(Math.max(toque.y - r.top, 0), r.height)) + "px";
+}
+if("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches){
+  const io = new IntersectionObserver(es => es.forEach(en => { if(en.isIntersecting){ const el = en.target; el.classList.add("in"); io.unobserve(el); setTimeout(() => { el.classList.remove("rv","in"); el.style.transitionDelay = ""; el.classList.add("visto"); }, 900); } }), {rootMargin:"0px 0px -8% 0px"});
+  window.revelar = raiz => {
+    const itens = [...(raiz || document).querySelectorAll(".grid .card:not(.rv):not(.visto), .rail .card:not(.rv):not(.visto), .cats .cat:not(.rv):not(.visto), .vids .vid:not(.rv):not(.visto)")];
+    const grupos = new Map();
+    itens.forEach(el => { const p = el.parentElement; const k = grupos.get(p) || 0; grupos.set(p, k+1); el.style.transitionDelay = Math.min(k, 7) * 55 + "ms"; el.classList.add("rv"); io.observe(el); });
+  };
+} else { window.revelar = () => {}; }
+new MutationObserver(() => revelar()).observe(document.querySelector("main") || document.body, {childList:true, subtree:true});
+revelar();
+
 /* avisos rotativos */
 const AVISOS = ["Frete grátis pra todo o Brasil","Brinde: meia antiderrapante em todo pedido","12x com juros no cartão de crédito","Importada • 15 a 20 dias úteis após a postagem","+150 envios registrados com rastreio"];
 let avI = 0, avT;
@@ -789,7 +829,7 @@ $("sizes").innerHTML = MEDIDAS.map(([n]) => '<button type="button" data-t="'+n+'
 $("gBody").innerHTML = MEDIDAS.map(([n,c]) => '<tr data-n="'+n+'"><td>'+c+' cm</td><td><b>'+n+'</b></td></tr>').join("");
 $("gBtn").onclick = () => { $("guide").hidden = !$("guide").hidden; };
 function marcarTam(){ document.querySelectorAll("#sizes button").forEach(b => { const on = b.dataset.t===st.tam; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); }); }
-function escolherTam(n){ st.tam = String(n); marcarTam(); $("sizes").classList.remove("err"); $("szErr").hidden = true; track("select_size", {tamanho: st.tam, modelo: atual && atual.n}); }
+function escolherTam(n){ st.tam = String(n); marcarTam(); const bt = document.querySelector('#sizes button[data-t="'+st.tam+'"]'); if(bt){ bt.classList.remove('pop'); void bt.offsetWidth; bt.classList.add('pop'); } const en = $('enviar'); en.classList.remove('pronto'); void en.offsetWidth; en.classList.add('pronto'); $("sizes").classList.remove("err"); $("szErr").hidden = true; track("select_size", {tamanho: st.tam, modelo: atual && atual.n}); }
 $("sizes").addEventListener("click", e => { const b = e.target.closest("button"); if(b) escolherTam(b.dataset.t); });
 $("gBody").addEventListener("click", e => { const tr = e.target.closest("tr[data-n]"); if(tr){ escolherTam(tr.dataset.n); $("guide").hidden = true; } });
 
@@ -814,6 +854,7 @@ function abrir(g){
   $("shMeta").innerHTML = NOME[g.p] + ' · <b>R$ 349,90 no Pix</b> • frete grátis<br>ou 12x com juros no cartão de crédito<br>Brinde: meia antiderrapante';
   $("guide").hidden = true; $("szErr").hidden = true; $("sizes").classList.remove("err"); marcarTam();
   desenharCores(); $("shBody").scrollTop = 0;
+  origemDoToque();
   $("shBg").classList.add("open"); $("shBg").setAttribute("aria-hidden","false"); document.body.classList.add("lock");
   st.aberto = true; history.pushState({pedido:1}, "");
   setTimeout(() => $("shX").focus({preventScroll:true}), 50);
